@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SMARAN.AI
+Comment=Private, local-first AI assistant and coding workstation
+Exec=smaran-ai
+Icon=${SNAP}/usr/share/icons/hicolor/512x512/apps/smaran-ai.png
+Terminal=false
+Categories=Development;Utility;Office;
+StartupWMClass=SMARAN.AI
+Keywords=AI;LLM;Ollama;Coding;Voice;WhatsApp;

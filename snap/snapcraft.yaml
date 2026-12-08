@@ -1,0 +1,71 @@
+﻿name: smaran-ai
+base: core24
+version: "1.1.94"
+title: SMARAN.AI
+summary: Private, local-first AI assistant, coding agent, and WhatsApp/Telegram gateway
+description: |
+  SMARAN.AI is a free, private AI assistant that runs local models through Ollama or
+  cloud models with your own API keys (Gemini, Groq, OpenRouter, OpenAI, Anthropic, etc.).
+
+  Features include:
+  - Hands-free Voice Companions (English, Hindi, Hinglish) and offline dictation
+  - SMARAN Code autonomous software engineering agent with checkpoints & undo
+  - 2-Way WhatsApp Linked Device QR Gateway, Telegram, and Slack bots
+  - Document RAG, Research Pages, Sheets, Slides, Meeting Notes, Design Studio & Deep Analytics
+  - Built-in `smaran` command-line client
+
+website: https://smaran-ai-os.vercel.app/
+issues: https://github.com/SHASHWAT-MISHRA-997/SMARAN.AI-downloads/issues
+license: Proprietary
+icon: packaging/snap/smaran-ai.png
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+
+apps:
+  smaran-ai:
+    command: opt/smaran-ai/SMARAN.AI
+    desktop: usr/share/applications/smaran-ai.desktop
+    plugs:
+      - home
+      - network
+      - network-bind
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+      - audio-playback
+      - audio-record
+      - camera
+      - removable-media
+  smaran:
+    command: usr/bin/smaran
+    plugs:
+      - home
+      - network
+
+parts:
+  smaran-payload:
+    plugin: nil
+    source: https://github.com/SHASHWAT-MISHRA-997/SMARAN.AI-downloads/releases/download/v1.1.94/smaran-ai-linux-glibc239-x86_64.tar.gz
+    source-type: tar
+    source-checksum: sha256/c57f6a3b1b09225d38d87460bec9bb01a7f3fd1493f105dffa51afe0e4ee84f5
+    override-build: |
+      mkdir -p "$CRAFT_PART_INSTALL/opt/smaran-ai" "$CRAFT_PART_INSTALL/usr/bin"
+      cp -a . "$CRAFT_PART_INSTALL/opt/smaran-ai/"
+      install -Dm755 "$CRAFT_PART_INSTALL/opt/smaran-ai/smaran" "$CRAFT_PART_INSTALL/usr/bin/smaran"
+      chmod 755 "$CRAFT_PART_INSTALL/opt/smaran-ai/SMARAN.AI" "$CRAFT_PART_INSTALL/opt/smaran-ai/run.sh"
+    stage-packages:
+      - libpulse0
+      - libportaudio2
+      - libsndfile1
+      - xdg-utils
+  desktop-assets:
+    plugin: nil
+    source: packaging/snap
+    override-build: |
+      install -Dm644 smaran-ai.desktop "$CRAFT_PART_INSTALL/usr/share/applications/smaran-ai.desktop"
+      install -Dm644 smaran-ai.png "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/smaran-ai.png"
