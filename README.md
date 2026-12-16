@@ -22,7 +22,12 @@
 
 ---
 
-## What's new (updated 16 December 2026)
+## What's new (updated 17 December 2026)
+
+- **Works in airplane mode (phone)**: with Gemma 4 downloaded, the phone hears voice calls and dictation itself when speech recognition needs the internet. Photo Analysis, Live Vision and the Meeting Transcriber run on the phone model; voiceovers save as WAV in the phone's own voices, Hindi included; Research writes offline; Fetch & Save keeps a search until you are back online.
+- **Characters hand over the task**: "Jarvis, move to Ultron" or "Ultron, Venom ko bulao" moves the call with the unfinished task and what was said; every character remembers your calls with the others. Maya and Myra speak warmly, Jarvis like a friend.
+- Builds: Android 21278, Microsoft Store 1.1.108.0 (app version stays 1.1.100).
+
 
 - **Works with the internet off (phone)**: agents and the Office Suite AI run on the model downloaded to the phone. Slides, docs and sheets get tables, pie and bar charts, flowcharts, timelines and pseudo code; sheets use real formulas. The Web chip hides when you are offline.
 - **Docs and Sheets fit a phone**: the ribbon scrolls, export opens as a bottom sheet, and sheet cells no longer cut text.
